@@ -536,7 +536,8 @@ export default function Home() {
         <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
           <div className="hairline" />
           <p className="mt-6 text-xs text-mist/60">
-            © {new Date().getFullYear()} DialPilot AI. Luxe Hair Salon is a demo salon used to show the product.
+            © {new Date().getFullYear()} DialPilot AI. Luxe Hair Salon is a demo salon used to show the product.{" "}
+            <a href="/privacy" className="underline hover:text-cream">Privacy Policy</a>
           </p>
         </div>
       </footer>
