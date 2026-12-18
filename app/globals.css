@@ -98,3 +98,37 @@ details[open] .faq-icon {
     scroll-behavior: auto !important;
   }
 }
+
+/* Gold range sliders for the revenue calculator */
+.dp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-champagne) 0 var(--pct, 50%), rgb(227 201 156 / 0.15) var(--pct, 50%) 100%);
+  cursor: pointer;
+}
+.dp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  border: 3px solid var(--color-gold);
+  box-shadow: 0 0 0 6px rgb(227 201 156 / 0.15);
+  transition: transform 0.15s;
+}
+.dp-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.dp-range::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  border: 3px solid var(--color-gold);
+}
+.dp-range:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 6px;
+}
