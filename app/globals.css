@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
+
 @theme {
   --color-ink: #090e1a;
   --color-ink-2: #0d1526;
