@@ -7,6 +7,8 @@ import DayTimeline from "@/components/interactive/DayTimeline";
 import RevenueCalculator from "@/components/interactive/RevenueCalculator";
 import CallSimulator from "@/components/interactive/CallSimulator";
 import TryChip from "@/components/interactive/TryChip";
+import WebsiteShowcase from "@/components/interactive/WebsiteShowcase";
+import Link from "next/link";
 import { optionalImage } from "@/lib/images";
 import { site, whatsappLink, WA_DEFAULT, WA_PILOT } from "@/lib/site";
 import {
@@ -84,6 +86,7 @@ export default function Home() {
             <a href="#calculator" className="transition hover:text-cream">Calculator</a>
             <a href="#how" className="transition hover:text-cream">How it works</a>
             <a href="#features" className="transition hover:text-cream">Features</a>
+            <a href="#websites" className="transition hover:text-cream">Websites</a>
             <a href="#pricing" className="transition hover:text-cream">Pricing</a>
             <a href="#faq" className="transition hover:text-cream">FAQ</a>
           </nav>
@@ -414,6 +417,61 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ================= WEBSITES ================= */}
+        <section id="websites" className="grain relative overflow-hidden border-t border-line bg-ink py-24 sm:py-28">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_15%_30%,rgba(201,166,107,0.14),transparent_70%)]"
+          />
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <Eyebrow>Websites</Eyebrow>
+                <h2 className="font-serif text-4xl leading-tight font-medium sm:text-5xl">
+                  Websites that <span className="gold-text">close clients</span> for you
+                </h2>
+                <p className="mt-4 text-mist">
+                  We design salon websites that turn browsers into bookings. Every site comes with your AI receptionist built
+                  in.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+                <Link
+                  href="/demo-salon"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-champagne via-[#ead6b0] to-gold px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_12px_40px_-12px_rgba(227,201,156,0.6)] transition hover:brightness-105"
+                >
+                  See a live example site <ArrowIcon className="h-4 w-4" />
+                </Link>
+                <a
+                  href={whatsappLink("Hi DialPilot AI, I'd like a website for my salon.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-champagne/35 px-6 py-3.5 text-sm font-semibold transition hover:border-champagne hover:bg-champagne/5"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Get a website quote
+                </a>
+              </div>
+            </Reveal>
+            <Reveal className="mt-14" delay={100}>
+              <WebsiteShowcase />
+            </Reveal>
+            <div className="mt-14 grid gap-5 sm:grid-cols-3">
+              {[
+                ["Designed to book", "Every page leads to one action: a booking. No dead ends."],
+                ["Your AI receptionist, built in", "Visitors can talk to your receptionist on the site, even after hours."],
+                ["Done for you", "We write, design, launch and look after it. You keep doing hair."],
+              ].map(([t, b], i) => (
+                <Reveal key={t} delay={i * 100}>
+                  <SpotlightCard className="h-full p-7">
+                    <h3 className="font-serif text-2xl font-medium">{t}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-mist">{b}</p>
+                  </SpotlightCard>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ================= PRICING ================= */}
         <section id="pricing" className="relative border-t border-line bg-ink-2 py-24 sm:py-28">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -430,7 +488,7 @@ export default function Home() {
                 we&apos;ll quote you on a quick call.
               </p>
               <ul className="mt-7 grid gap-3 text-[15px] sm:grid-cols-2">
-                {["Done-for-you setup", "Your services, prices and stylists", "Calendar booking", "Your existing number"].map(
+                {["Done-for-you setup", "Your services, prices and stylists", "Calendar booking", "Your existing number", "Salon website (optional)"].map(
                   (f) => (
                     <li key={f} className="flex items-center gap-3">
                       <span className="grid h-5 w-5 place-items-center rounded-full bg-champagne/15 text-champagne">
