@@ -1,12 +1,17 @@
 import Image from "next/image";
 import VoiceDemo from "@/components/VoiceDemo";
 import OpenDemoButton from "@/components/OpenDemoButton";
+import { HeroStage, Reveal, ScrollProgress, SpotlightCard, Tilt } from "@/components/interactive/Motion";
+import FloridaClock from "@/components/interactive/FloridaClock";
+import DayTimeline from "@/components/interactive/DayTimeline";
+import RevenueCalculator from "@/components/interactive/RevenueCalculator";
+import CallSimulator from "@/components/interactive/CallSimulator";
+import TryChip from "@/components/interactive/TryChip";
 import { optionalImage } from "@/lib/images";
 import { site, whatsappLink, WA_DEFAULT, WA_PILOT } from "@/lib/site";
 import {
   ArrowIcon,
   CalendarIcon,
-  ChatIcon,
   ClockIcon,
   DocIcon,
   MailIcon,
@@ -70,11 +75,13 @@ function Logo() {
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <header className="fixed inset-x-0 top-0 z-30 border-b border-line/60 bg-ink/75 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-4 sm:px-6">
           <Logo />
           <nav className="hidden items-center gap-8 text-sm text-mist md:flex" aria-label="Main">
             <a href="#demo" className="transition hover:text-cream">Live demo</a>
+            <a href="#calculator" className="transition hover:text-cream">Calculator</a>
             <a href="#how" className="transition hover:text-cream">How it works</a>
             <a href="#features" className="transition hover:text-cream">Features</a>
             <a href="#pricing" className="transition hover:text-cream">Pricing</a>
@@ -98,8 +105,12 @@ export default function Home() {
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_20%,rgba(201,166,107,0.20),transparent_60%),radial-gradient(ellipse_60%_50%_at_10%_90%,rgba(27,43,79,0.9),transparent_70%)]"
           />
+          <HeroStage>
           <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24 lg:pb-28">
             <div className="animate-rise">
+              <div className="mb-6">
+                <FloridaClock />
+              </div>
               <Eyebrow>AI voice receptionist for salons</Eyebrow>
               <h1 className="font-serif text-[2.9rem] leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-[4.6rem]">
                 Your salon never misses a <em className="gold-text not-italic sm:italic">call</em> again
@@ -119,6 +130,7 @@ export default function Home() {
 
             {/* Visual: arched "mirror" with an example call */}
             <div className="animate-rise relative mx-auto w-full max-w-[420px] [animation-delay:150ms]">
+              <Tilt>
               <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] border border-champagne/25 bg-[linear-gradient(160deg,#1b2b4f_0%,#12203d_45%,#0b1222_100%)] shadow-[0_40px_120px_-30px_rgba(201,166,107,0.35)]">
                 {heroImg ? (
                   <Image src={heroImg} alt="Luxury salon interior" fill priority sizes="420px" className="object-cover opacity-80" />
@@ -171,9 +183,11 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              </Tilt>
               <p className="mt-3 text-center text-[11px] text-mist/70">Example call with our demo salon</p>
             </div>
           </div>
+          </HeroStage>
         </section>
 
         {/* ================= PROBLEM ================= */}
@@ -203,19 +217,59 @@ export default function Home() {
                   title: "Front desk stuck on the phone",
                   body: "Prices, hours, parking, “do you do balayage?” on repeat. Your team should be with the client in front of them.",
                 },
-              ].map(({ icon: Icon, title, body }) => (
-                <article
-                  key={title}
-                  className="group rounded-3xl border border-line bg-gradient-to-b from-navy/50 to-transparent p-7 transition hover:border-champagne/30"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl border border-champagne/25 text-champagne">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-6 font-serif text-2xl font-medium">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-mist">{body}</p>
-                </article>
+              ].map(({ icon: Icon, title, body }, i) => (
+                <Reveal key={title} delay={i * 120}>
+                  <SpotlightCard className="h-full bg-gradient-to-b from-navy/50 to-transparent p-7">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-champagne/25 text-champagne transition group-hover:scale-110 group-hover:bg-champagne group-hover:text-ink">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="mt-6 font-serif text-2xl font-medium">{title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-mist">{body}</p>
+                  </SpotlightCard>
+                </Reveal>
               ))}
             </div>
+
+            <Reveal className="mt-16">
+              <h3 className="mb-6 font-serif text-3xl font-medium sm:text-4xl">See a day of calls</h3>
+              <DayTimeline />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ================= CALCULATOR ================= */}
+        <section id="calculator" className="relative border-t border-line bg-ink py-24 sm:py-28">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal className="max-w-2xl">
+              <Eyebrow>Missed-call calculator</Eyebrow>
+              <h2 className="font-serif text-4xl leading-tight font-medium sm:text-5xl">What are missed calls costing you?</h2>
+              <p className="mt-4 text-mist">Move the sliders to match your salon. The math updates as you go.</p>
+            </Reveal>
+            <Reveal className="mt-12" delay={100}>
+              <RevenueCalculator />
+            </Reveal>
+            <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row" delay={150}>
+              <OpenDemoButton>Hear how Sophia saves them</OpenDemoButton>
+              <BookCallButton />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ================= CALL SIMULATOR ================= */}
+        <section id="watch" className="relative border-t border-line bg-ink-2 py-24 sm:py-28">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <Eyebrow>Watch her work</Eyebrow>
+                <h2 className="font-serif text-4xl leading-tight font-medium sm:text-5xl">Pick a call. Watch Sophia.</h2>
+              </div>
+              <p className="max-w-sm text-sm text-mist">
+                Scripted replays of our demo receptionist. Want the real thing? Call her below.
+              </p>
+            </Reveal>
+            <Reveal className="mt-12" delay={100}>
+              <CallSimulator />
+            </Reveal>
           </div>
         </section>
 
@@ -247,12 +301,8 @@ export default function Home() {
                     "“Are you open on Sunday?”",
                     "“I need to move my appointment.”",
                   ].map((t) => (
-                    <li
-                      key={t}
-                      className="flex items-center gap-3 rounded-2xl border border-line bg-navy/40 px-4 py-3.5 font-serif text-xl"
-                    >
-                      <ChatIcon className="h-4 w-4 shrink-0 text-gold" />
-                      {t}
+                    <li key={t}>
+                      <TryChip text={t} />
                     </li>
                   ))}
                 </ul>
@@ -322,12 +372,12 @@ export default function Home() {
                   title: "Bookings land in your calendar",
                   body: "It checks live availability and books the right stylist. Clients get a confirmation, you get the appointment.",
                 },
-              ].map((s) => (
-                <li key={s.n} className="bg-cream p-8 sm:p-10">
-                  <span className="font-serif text-5xl text-gold-deep">{s.n}</span>
+              ].map((s, i) => (
+                <Reveal as="li" key={s.n} delay={i * 150} className="group bg-cream p-8 transition-colors hover:bg-cream-2 sm:p-10">
+                  <span className="inline-block font-serif text-5xl text-gold-deep transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{s.n}</span>
                   <h3 className="mt-6 font-serif text-2xl font-semibold">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{s.body}</p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -351,12 +401,14 @@ export default function Home() {
                 { icon: RefreshIcon, title: "Reschedules and cancels", body: "Clients move or cancel by phone, so the slot opens up instead of becoming a no-show." },
                 { icon: DocIcon, title: "Captures every lead", body: "Takes messages for wedding groups, complaints and special requests. Every call is logged with a summary." },
                 { icon: PhoneIcon, title: "Keeps your number", body: "Forward your existing salon line. Clients call the number they already know." },
-              ].map(({ icon: Icon, title, body }) => (
-                <article key={title} className="rounded-3xl border border-line p-7 transition hover:border-champagne/30 hover:bg-navy/30">
-                  <Icon className="h-6 w-6 text-champagne" />
-                  <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-mist">{body}</p>
-                </article>
+              ].map(({ icon: Icon, title, body }, i) => (
+                <Reveal key={title} delay={(i % 3) * 100}>
+                  <SpotlightCard className="h-full p-7">
+                    <Icon className="h-6 w-6 text-champagne transition group-hover:scale-110" />
+                    <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-mist">{body}</p>
+                  </SpotlightCard>
+                </Reveal>
               ))}
             </div>
           </div>
